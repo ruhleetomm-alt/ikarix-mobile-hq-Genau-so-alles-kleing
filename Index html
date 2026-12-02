@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="IKARIX Mobile HQ – Zentrale Unternehmenssteuerung">
+  <title>IKARIX Mobile HQ</title>
+  <style>
+    :root {
+      --bg: #080d18;
+      --panel: #111b2d;
+      --panel2: #17243a;
+      --blue: #398cff;
+      --cyan: #31d8e8;
+      --text: #edf4ff;
+      --muted: #92a4bd;
+      --green: #39d99a;
+      --orange: #ffb454;
+      --border: #263650;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      padding: 20px;
+      background: linear-gradient(120deg,#101f39,#102d50);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .brand span { color: var(--cyan); }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: #153c34;
+      color: var(--green);
+      font-size: 11px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 18px;
+    }
+
+    h2 {
+      font-size: 19px;
+      margin: 25px 0 15px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg,#142c4d,#102039);
+      padding: 22px;
+      border-radius: 17px;
+      border: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: 25px;
+      margin: 0 0 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .big {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 8px;
+      background: #1b2c45;
+      color: var(--cyan);
+      border-radius: 6px;
+      font-size: 10px;
+    }
+
+    button {
+      background: var(--blue);
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 5px 4px 5px 0;
+    }
+
+    button.secondary {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+    }
+
+    button.danger { background: #a63c48; }
+
+    .task {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .task:last-child { border-bottom: 0; }
+
+    .pending { color: var(--orange); }
+    .done { color: var(--green); }
+
+    .approval {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      background: #0b1423;
+      border: 1px solid var(--border);
+      padding: 13px;
+      color: white;
+      border-radius: 8px;
+      margin: 7px 0;
+    }
+
+    .hidden { display: none; }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0;
+    }
+
+    nav button { white-space: nowrap; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media(min-width:650px) {
+      .grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    }
+
+    @media(max-width:380px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">IKARIX <span>MOBILE HQ</span></div>
+  <div class="subtitle">Zentrale Unternehmenssteuerung · Version 1.0</div>
+  <div class="status">● SYSTEMOBERFLÄCHE AKTIV</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Willkommen im HQ</h1>
+    <p>Die zentrale Steuerungsplattform deiner IKARIX-Unternehmensorganisation.</p>
+    <strong>META-BOSS · Eigentümerzugang</strong>
+    <br><br>
+    <button onclick="showSection('dashboard')">Dashboard öffnen</button>
+    <button class="secondary" onclick="showSection('approvals')">Freigabezentrum</button>
+  </section>
+
+  <nav>
+    <button onclick="showSection('dashboard')">Übersicht</button>
+    <button onclick="showSection('departments')">Abteilungen</button>
+    <button onclick="showSection('shorts')">Shorts Factory</button>
+    <button onclick="showSection('tasks')">Aufgaben</button>
+    <button onclick="showSection('approvals')">Freigaben</button>
+  </nav>
+
+  <section id="dashboard">
+    <h2>Unternehmensübersicht</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="big">13</div>
+        <h3>Abteilungen</h3>
+        <p>Geplante Unternehmensbereiche</p>
+      </div>
+      <div class="card">
+        <div class="big">01</div>
+        <h3>Hauptpriorität</h3>
+        <p>Kids Shorts Factory</p>
+      </div>
+      <div class="card">
+        <div class="big">100%</div>
+        <h3>Kontrollrecht</h3>
+        <p>Entscheidungsgewalt beim META-BOSS</p>
+      </div>
+    </div>
+
+    <h2>Systemsteuerung</h2>
+    <div class="card">
+      <h3>Autonomie-Steuerung</h3>
+      <p>Autonome Arbeitsabläufe dürfen erst nach Einrichtung der Backend-Dienste ausgeführt werden.</p>
+      <br>
+      <button onclick="setSystem('PAUSIERT')">Pausieren</button>
+      <button class="secondary" onclick="setSystem('BEREIT')">Bereit</button>
+      <p id="systemState">Status: BEREIT – Oberfläche, keine aktive KI-Automation</p>
+    </div>
+  </section>
+
+  <section id="departments" class="hidden">
+    <h2>Unternehmensabteilungen</h2>
+    <div class="grid" id="departmentList"></div>
+  </section>
+
+  <section id="shorts" class="hidden">
+    <h2>Kids Shorts Factory</h2>
+    <div class="card">
+      <h3>Hauptproduktionsbereich</h3>
+      <p>Originale 3D-Cartoon-Abenteuer für YouTube Shorts, TikTok und Instagram Reels.</p>
+      <br>
+      <button onclick="showSection('tasks')">Produktionsaufgaben</button>
+      <button class="secondary" onclick="addTask('Neue Cartoon-Short-Idee entwickeln')">Neue Idee anlegen</button>
+    </div>
+    <h2>Produktionspipeline</h2>
+    <div class="grid">
+      <div class="card"><h3>01 · Trends</h3><p>Marktbeobachtung und Themenideen</p></div>
+      <div class="card"><h3>02 · Konzept</h3><p>Geschichten und Drehbücher</p></div>
+      <div class="card"><h3>03 · Produktion</h3><p>Animation, Bild und Stimme</p></div>
+      <div class="card"><h3>04 · Qualität</h3><p>Prüfung und Verbesserung</p></div>
+      <div class="card"><h3>05 · Bibliothek</h3><p>Fertige Shorts verwalten</p></div>
+      <div class="card"><h3>06 · Freigabe</h3><p>Eigentümerentscheidung vor Veröffentlichung</p></div>
+    </div>
+  </section>
+
+  <section id="tasks" class="hidden">
+    <h2>Aufgabenverwaltung</h2>
+    <div class="card">
+      <input id="taskInput" placeholder="Neue Aufgabe eingeben">
+      <button onclick="addTask()">Aufgabe hinzufügen</button>
+      <div id="taskList"></div>
+    </div>
+  </section>
+
+  <section id="approvals" class="hidden">
+    <h2>META-BOSS Freigabezentrum</h2>
+    <div class="approval">
+      <h3>Freigaberegeln</h3>
+      <p>Veröffentlichungen, Zahlungen, Verträge und externe Aktionen benötigen eine ausdrückliche Eigentümerfreigabe.</p>
+      <span class="tag">FREIGABE ERFORDERLICH</span>
+    </div>
+    <div id="approvalList"></div>
+  </section>
+</main>
+
+<footer>
+  IKARIX INTELLIGENZ · MOBILE HQ · META-BOSS CONTROL
+  <br>Lokale Oberflächenversion – Backend noch nicht verbunden.
+</footer>
+
+<script>
+const departments = [
+  ["CENT-AI","Business Intelligence"],
+  ["Kids Shorts Factory","Content Studio · Hauptpriorität"],
+  ["Markt- & Chancenradar","Marktanalyse"],
+  ["Produktentwicklung","Innovation"],
+  ["Marketing & Trends","Marketing"],
+  ["Vertrieb & Kundengewinnung","Vertrieb"],
+  ["Finanzen & Gewinnkontrolle","Finanzen"],
+  ["Qualität & Tests","Qualitätssicherung"],
+  ["Kundenservice","Support"],
+  ["IT-Sicherheit & Monitoring","Sicherheit"],
+  ["Recht & Compliance","Compliance"],
+  ["Strategie & Verbesserung","Strategie"],
+  ["Unternehmenszentrale","Management"]
+];
+
+let tasks = [];
+let approvals = [];
+let systemState = "BEREIT";
+
+function showSection(id) {
+  document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function setSystem(state) {
+  systemState = state;
+  document.getElementById("systemState").textContent =
+    "Status: " + state + " – keine aktive KI-Automation";
+}
+
+function renderDepartments() {
+  document.getElementById("departmentList").innerHTML =
+    departments.map(d => `
+      <div class="card">
+        <h3>${escapeHTML(d[0])}</h3>
+        <p>${escapeHTML(d[1])}</p>
+        <span class="tag">BACKEND NICHT VERBUNDEN</span>
+      </div>`).join("");
+}
+
+function addTask(value) {
+  const input = document.getElementById("taskInput");
+  const task = (value || input.value).trim();
+  if (!task) return;
+  tasks.push({name:task,done:false});
+  input.value = "";
+  renderTasks();
+  showSection("tasks");
+}
+
+function renderTasks() {
+  document.getElementById("taskList").innerHTML = tasks.map((t,i) => `
+    <div class="task">
+      <span>${escapeHTML(t.name)}</span>
+      <button class="secondary" onclick="toggleTask(${i})">
+        ${t.done ? "Erledigt" : "Offen"}
+      </button>
+    </div>`).join("") || "<p>Noch keine Aufgaben angelegt.</p>";
+}
+
+function toggleTask(i) {
+  tasks[i].done = !tasks[i].done;
+  renderTasks();
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+renderDepartments();
+renderTasks();
+</script>
+
+</body>
+</html>
